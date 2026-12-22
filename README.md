@@ -1,6 +1,12 @@
 # NDS 第四世代汉化补丁 · 一键向导
 
-纯静态网页向导：在浏览器本地为《宝可梦 钻石 / 珍珠 / 白金 / 心金 / 魂银》（NDS 日版）打简体中文汉化补丁。ROM 全程不离开你的设备，不上传、不联网。
+纯静态网页向导：在浏览器本地为《宝可梦 钻石 / 珍珠 / 白金 / 心金 / 魂银》（NDS 日版）打简体中文汉化补丁。
+
+## 在线使用与补丁来源
+
+- **在线使用**：[https://kariosutoro.github.io/Pokemon-Gen4-Chinese-Web/)](https://kariosutoro.github.io/Pokemon-Gen4-Chinese-Web)，打开即可在浏览器本地打补丁。
+- **补丁发布页**：[上游 Releases](https://github.com/Xzonn/PokemonChineseTranslationRevise/releases) —— 汉化补丁由上游作者在此发布，可按版本下载原始 `.xzp` 补丁包。
+- **本项目内置补丁**：随网页分发，覆盖上游 v2.0.0 至最新版（5 个游戏的主补丁 + 日文名补丁），由 GitHub Actions 每日自动同步，无需手动下载。
 
 ## 功能
 
@@ -12,12 +18,6 @@
 - **输出校验**：显示生成 ROM 的 MD5 / CRC32；未叠加日文名补丁时与对应版本的官方基准值比对。
 - **本地处理**：读取、校验、打补丁全部在 Web Worker 中完成，不卡界面。
 - **界面**：新粗野主义风格，支持深色模式与响应式布局。
-
-## 在线使用与补丁来源
-
-- **在线使用**：`<用户名>.github.io/Pokemon-Gen4-Chinese-Web/`（本项目部署后的地址），打开即可在浏览器本地打补丁。
-- **补丁发布页**：[上游 Releases](https://github.com/Xzonn/PokemonChineseTranslationRevise/releases) —— 汉化补丁由上游作者在此发布，可按版本下载原始 `.xzp` 补丁包。
-- **本项目内置补丁**：随网页分发，覆盖上游 v2.0.0 至最新版（5 个游戏的主补丁 + 日文名补丁），由 GitHub Actions 每日自动同步，无需手动下载。
 
 ## 参考项目
 
