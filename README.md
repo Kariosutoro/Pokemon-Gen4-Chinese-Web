@@ -13,18 +13,11 @@
 - **本地处理**：读取、校验、打补丁全部在 Web Worker 中完成，不卡界面。
 - **界面**：新粗野主义风格，支持深色模式与响应式布局。
 
-## 部署到 GitHub Pages（全云端，无需本地电脑）
+## 在线使用与补丁来源
 
-1. 新建仓库，名为 `Pokemon-Gen4-Chinese-Web`，勾选初始化 README。
-2. 把本项目**源码文件**上传到仓库根目录（网页拖文件夹即可）：`index.html`、`package*.json`、`tsconfig.json`、`vite.config.ts`、`README.md`、`patches.js`、`src/`、`.github/`、`tools/`、`public/favicon.svg`。
-   **不要上传** `node_modules/`、`dist/`、`public/patches/`、`.git`、任何 `.zip` —— 补丁文件由工作流在云端下载。
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**。
-4. 进入 Actions 标签，手动运行一次 **「同步上游汉化补丁」** 工作流。它会在云端拉取全部历史补丁（约 151 MB）、生成版本清单并提交，随后自动触发 **「部署到 GitHub Pages」**。
-5. 完成后访问 `https://<用户名>.github.io/Pokemon-Gen4-Chinese-Web/`。
-
-此后完全自动：每日 UTC 03:00 检查上游发布，发现新版本就拉取、更新清单、重新构建并部署。源码改动推送到 `main` 也会自动重新部署。
-
-> 部署到子路径依赖 `deploy.yml` 中的 `BASE_PATH`（已按仓库名设置）；`index.html` 使用相对路径引用资源。
+- **在线使用**：`<用户名>.github.io/Pokemon-Gen4-Chinese-Web/`（本项目部署后的地址），打开即可在浏览器本地打补丁。
+- **补丁发布页**：[上游 Releases](https://github.com/Xzonn/PokemonChineseTranslationRevise/releases) —— 汉化补丁由上游作者在此发布，可按版本下载原始 `.xzp` 补丁包。
+- **本项目内置补丁**：随网页分发，覆盖上游 v2.0.0 至最新版（5 个游戏的主补丁 + 日文名补丁），由 GitHub Actions 每日自动同步，无需手动下载。
 
 ## 参考项目
 
