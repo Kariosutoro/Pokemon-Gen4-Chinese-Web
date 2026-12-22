@@ -136,6 +136,34 @@ def _parse_source_md5(body: str) -> dict[str, str]:
     return out
 
 
+def _parse_release_notes(body: str, tag: str) -> str:
+    """从 Release 说明的『版本发布说明』章节提取当前版本对应的更新条目。
+
+    只保留该版本自身的子项（如 v2.2.1 的「修复拼音输入法的光标处理…」），
+    不照搬整篇发布说明，避免网页弹窗内容冗长。上游格式变化时返回空串。
+    """
+    if not body:
+        return ""
+    m = re.search(r"##\s*版本发布说明\s*\n(.*?)(?=\n##\s|\Z)", body, re.S)
+    if not m:
+        return ""
+    ver = re.sub(r"^v", "", tag)
+    items: list[str] = []
+    collecting = False
+    for line in m.group(1).splitlines():
+        top = re.match(r"^-\s*(\d+(?:\.\d+)+)\s*[（(]", line)
+        if top:
+            collecting = top.group(1) == ver
+            continue
+        if collecting:
+            sub = re.match(r"^\s{2,}-\s+(.*)$", line)
+            if sub:
+                items.append(sub.group(1).strip())
+            elif line.strip():
+                break
+    return "\n".join(f"- {x}" for x in items)
+
+
 def _version_key(tag: str) -> tuple[int, ...]:
     return tuple(int(n) for n in re.findall(r"\d+", tag)[:3])
 
@@ -292,6 +320,7 @@ def main() -> int:
             "tag": tag,
             "releaseDate": (r.get("published_at") or "")[:10],
             "releaseUrl": f"https://github.com/{REPO}/releases/tag/{tag}",
+            "releaseNotes": _parse_release_notes(r.get("body") or "", tag),
             "games": games_by_tag[tag],
         })
     manifest = {

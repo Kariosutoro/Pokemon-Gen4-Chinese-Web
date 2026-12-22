@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { marked } from 'marked';
 import { VERSIONS, gamesByCode, type GamePatch, type PatchVersion } from './data/patches';
 import type { InspectResult, PatchResult, WorkerRequest, WorkerResponse } from './lib/protocol';
 
@@ -100,6 +101,7 @@ export default function App() {
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [showNotes, setShowNotes] = useState(false);
   const urlRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -296,11 +298,11 @@ export default function App() {
               <select id="version-select" value={selectedTag} onChange={(e) => changeVersion(e.target.value)}>
                 {VERSIONS.versions.map((v) => (
                   <option key={v.tag} value={v.tag}>
-                    {v.tag}{v.tag === VERSIONS.latest ? '（最新）' : ''}　·　{v.releaseDate}
+                    {v.tag}　·　{v.releaseDate}{v.tag === VERSIONS.latest ? '　·　（最新）' : ''}
                   </option>
                 ))}
               </select>
-              <a className="version-link" href={version.releaseUrl} target="_blank" rel="noreferrer">查看该版本发布说明</a>
+              <button className="version-link" type="button" onClick={() => setShowNotes(true)}>查看版本说明</button>
             </div>
 
             <div className="config-grid">
@@ -409,6 +411,28 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {showNotes && (
+        <div className="modal-backdrop" role="presentation" onClick={() => setShowNotes(false)}>
+          <div className="notes-modal" role="dialog" aria-modal="true" aria-labelledby="notes-title" onClick={(e) => e.stopPropagation()}>
+            <div className="notes-head">
+              <div>
+                <h2 id="notes-title">版本说明 · {version.tag}</h2>
+                <p>{version.releaseDate}　·　发布自上游 Xzonn</p>
+              </div>
+              <button className="btn btn-sm icon-btn" type="button" onClick={() => setShowNotes(false)} aria-label="关闭窗口">✕</button>
+            </div>
+            <div
+              className="notes-body markdown"
+              dangerouslySetInnerHTML={{ __html: marked.parse(version.releaseNotes || '_该版本暂无发布说明。_') as string }}
+            />
+            <div className="notes-foot">
+              <a className="btn btn-ghost btn-sm" href={version.releaseUrl} target="_blank" rel="noreferrer">在 GitHub 查看原文 ↗</a>
+              <button className="btn btn-primary btn-sm" type="button" onClick={() => setShowNotes(false)}>关闭</button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <footer className="footer wrap">
         <p>补丁版权归上游作者所有，采用 {VERSIONS.license}。本网页不含任何 ROM，仅提供本地补丁应用。</p>

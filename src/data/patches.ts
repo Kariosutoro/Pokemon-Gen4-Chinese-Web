@@ -31,6 +31,8 @@ export interface PatchVersion {
   tag: string;
   releaseDate: string;
   releaseUrl: string;
+  /** 上游 Release 发布说明（Markdown），用于网页内弹窗展示 */
+  releaseNotes: string;
   games: GamePatch[];
 }
 
