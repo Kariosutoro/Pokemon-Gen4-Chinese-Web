@@ -435,7 +435,7 @@ export default function App() {
       )}
 
       <footer className="footer wrap">
-        <p>补丁版权归上游作者所有，采用 {VERSIONS.license}。本网页不含任何 ROM，仅提供本地补丁应用。</p>
+        <p>补丁归上游作者所有</p>
         <p>补丁数据自动同步自 <a href={VERSIONS.upstreamRelease} target="_blank" rel="noreferrer">{VERSIONS.upstreamRepo}</a>（共 {VERSIONS.versions.length} 个版本，同步于 {VERSIONS.syncedAt}）</p>
       </footer>
     </div>

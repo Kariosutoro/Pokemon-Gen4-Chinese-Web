@@ -48,6 +48,10 @@
 
 html { scroll-behavior: smooth; }
 
+/* 置底：内容不足一屏时页脚仍贴在视口底部（zoom 会缩放 vh，需除以缩放系数补偿） */
+.app { display: flex; flex-direction: column; min-height: calc(100vh / var(--ui-scale)); }
+.app > .main { flex: 1 0 auto; }
+
 body {
   margin: 0;
   font-family: var(--font-body);
