@@ -4,7 +4,7 @@
 
 ## 在线使用与补丁来源
 
-- **在线使用**：[https://kariosutoro.github.io/Pokemon-Gen4-Chinese-Web/)](https://kariosutoro.github.io/Pokemon-Gen4-Chinese-Web)，打开即可在浏览器本地打补丁。
+- **在线使用**：[第四世代汉化补丁](https://kariosutoro.github.io/Pokemon-Gen4-Chinese-Web/)，打开即可在浏览器本地打补丁。
 - **补丁发布页**：[上游 Releases](https://github.com/Xzonn/PokemonChineseTranslationRevise/releases) —— 汉化补丁由上游作者在此发布，可按版本下载原始 `.xzp` 补丁包。
 - **本项目内置补丁**：随网页分发，覆盖上游 v2.0.0 至最新版（5 个游戏的主补丁 + 日文名补丁），由 GitHub Actions 每日自动同步，无需手动下载。
 
