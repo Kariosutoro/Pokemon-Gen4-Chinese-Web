@@ -3,6 +3,9 @@
   --font-body: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --radius: 4px;
   --edge: 3px;
+  /* 全局界面缩放：整站等比缩小，改这一个数值即可微调（1 = 原始大小） */
+  --ui-scale: 0.86;
+  zoom: var(--ui-scale);
 }
 
 :root[data-theme='light'] {
