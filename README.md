@@ -25,4 +25,4 @@
 - 打补丁引擎：[Xzonn/nitro-patcher](https://github.com/Xzonn/nitro-patcher)
 - 官方在线补丁器：[Xzonn/NitroPatcher](https://xzonn.github.io/NitroPatcher/)
 
-本网页仅为本地应用补丁的工具，不含任何 ROM。汉化补丁版权归上游作者所有（CC BY-NC-SA 3.0），构建代码 GPLv3。
+本网页仅为本地应用补丁的工具，不含任何 ROM。汉化补丁归上游作者所有（CC BY-NC-SA 3.0），构建代码 GPLv3。
