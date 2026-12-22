@@ -1,0 +1,9 @@
+node_modules/
+dist/
+_tmp/
+*.log
+.DS_Store
+*.zip
+
+# WorkBuddy 工作记忆，不进仓库
+.workbuddy-ai/

@@ -1,0 +1,95 @@
+name: 同步上游汉化补丁
+
+on:
+  schedule:
+    # 每日 UTC 03:00（北京时间 11:00）检查上游 Release
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制重新拉取所有版本'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-patches
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 规范化仓库（补 .gitignore，移除误提交的 node_modules/dist）
+        run: |
+          # 网页上传会漏掉点开头的隐藏文件，这里由工作流自动补齐
+          cat > .gitignore <<'EOF'
+          node_modules/
+          dist/
+          _tmp/
+          *.log
+          .DS_Store
+          *.zip
+          .workbuddy-ai/
+          EOF
+          # 仅从 Git 索引移除，工作区文件保留，不影响后续构建
+          git rm -r --cached node_modules dist -q 2>/dev/null || true
+
+      - name: 同步补丁（首次运行会拉取全部历史版本）
+        id: sync
+        run: |
+          before=$(sha256sum src/data/versions.json 2>/dev/null | cut -d' ' -f1 || true)
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python tools/update_patches.py --force
+          else
+            python tools/update_patches.py
+          fi
+          after=$(sha256sum src/data/versions.json | cut -d' ' -f1)
+          count=$(find public/patches -name '*.xzp' | wc -l)
+          echo "patch_count=$count" >> "$GITHUB_OUTPUT"
+          # 只有清单真正变化才算补丁有更新
+          if [ "$before" != "$after" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 构建校验（有补丁变更时）
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: 提交并推送（补丁更新或仓库清理）
+        id: commit
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有需要提交的变更"
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            version=$(python -c "import json;print(json.load(open('src/data/versions.json'))['latest'])")
+            git commit -m "chore: 同步补丁 $version（${{ steps.sync.outputs.patch_count }} 个）/ 规范化仓库"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 触发站点重新部署
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
