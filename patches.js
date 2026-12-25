@@ -1,7 +1,7 @@
 // 自动生成，请勿手动修改；由 tools/update_patches.py 维护。
 export const VERSIONS = {
   "latest": "v2.2.1",
-  "syncedAt": "2026-12-24",
+  "syncedAt": "2026-12-25",
   "upstreamRepo": "Xzonn/PokemonChineseTranslationRevise",
   "upstreamRelease": "https://github.com/Xzonn/PokemonChineseTranslationRevise/releases/latest",
   "upstreamHomepage": "https://xzonn.top/PokemonChineseTranslationRevise/",
